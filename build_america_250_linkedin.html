@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>BUILD America 250 Act — Infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue&family=Arial&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple-darkest: #460073;
+  --purple-dark:    #7500C0;
+  --purple-core:    #A100FF;
+  --purple-light:   #C2A3FF;
+  --purple-lightest:#E6DCFF;
+  --black:          #000000;
+  --gray-dark:      #818180;
+  --gray-mid:       #CFCFCF;
+  --gray-light:     #F1F1EF;
+  --white:          #FFFFFF;
+  --font: "Graphik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+  width: 1080px;
+  background: var(--white);
+  font-family: var(--font);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: 1080px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOP BAR ── */
+.top-band {
+  background: var(--black);
+  padding: 20px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+}
+.top-band-right { font-size: 11px; color: #818180; text-align: right; line-height: 1.4; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--purple-darkest);
+  padding: 52px 64px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '>';
+  position: absolute;
+  right: 48px;
+  bottom: -30px;
+  font-size: 260px;
+  font-weight: 700;
+  color: rgba(161,0,255,0.18);
+  line-height: 1;
+  pointer-events: none;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: 64px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.0;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+.hero h1 .accent { color: var(--purple-core); }
+.hero-sub {
+  font-size: 16px;
+  color: var(--purple-light);
+  margin-bottom: 28px;
+  line-height: 1.55;
+  max-width: 680px;
+}
+.chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip {
+  font-size: 11px;
+  padding: 5px 12px;
+  background: rgba(194,163,255,0.12);
+  color: var(--purple-light);
+  border: 1px solid rgba(194,163,255,0.25);
+}
+
+/* ── BODY ── */
+.body { padding: 44px 64px 0; display: flex; flex-direction: column; gap: 0; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gray-dark);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: var(--purple-core);
+  flex-shrink: 0;
+}
+
+/* ── STATS ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border: 1px solid var(--gray-mid);
+  margin-bottom: 44px;
+}
+.stat { padding: 24px 20px 20px; border-right: 1px solid var(--gray-mid); }
+.stat:last-child { border-right: none; }
+.stat-num { font-size: 40px; font-weight: 600; color: var(--purple-core); line-height: 1; margin-bottom: 6px; }
+.stat-lbl { font-size: 12px; color: var(--gray-dark); line-height: 1.4; }
+
+/* ── NTK ── */
+.ntk-section { margin-bottom: 40px; }
+.ntk-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+.ntk-card {
+  background: var(--gray-light);
+  padding: 18px 20px 16px;
+  border-left: 3px solid var(--purple-core);
+}
+.ntk-num { font-size: 10px; font-weight: 600; color: var(--purple-core); letter-spacing: .1em; margin-bottom: 6px; }
+.ntk-title { font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 5px; line-height: 1.3; }
+.ntk-body { font-size: 12px; color: var(--gray-dark); line-height: 1.5; }
+
+/* ── PILLARS ── */
+.pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 40px; }
+.pillar { border: 1px solid var(--gray-mid); padding: 16px 16px 14px; }
+.pillar-bar { width: 24px; height: 3px; background: var(--purple-core); margin-bottom: 10px; }
+.pillar-title { font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 4px; }
+.pillar-body { font-size: 11px; color: var(--gray-dark); line-height: 1.45; }
+.pillar-amt { font-size: 12px; font-weight: 600; color: var(--purple-dark); margin-top: 8px; }
+
+/* ── BAR CHART ── */
+.bars { margin-bottom: 40px; }
+.bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 7px; }
+.bar-lbl { font-size: 11px; color: var(--gray-dark); width: 86px; text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 20px; background: var(--gray-light); }
+.bar-fill { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 7px; font-size: 10px; font-weight: 600; }
+.bar-fill.dim { background: var(--gray-mid); color: var(--gray-dark); }
+.bar-fill.mid { background: var(--purple-light); color: var(--purple-darkest); }
+.bar-fill.hi  { background: var(--purple-core); color: var(--white); }
+
+/* ── COMPARE ── */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 40px; }
+.cmp-card { border: 1px solid var(--gray-mid); padding: 16px 18px; }
+.cmp-head { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
+.cmp-head.adds  { color: #0F6E56; }
+.cmp-head.pulls { color: var(--gray-dark); }
+.cmp-item { display: flex; gap: 8px; font-size: 11px; color: var(--black); margin-bottom: 7px; line-height: 1.4; }
+.cmp-item .bul { flex-shrink: 0; font-weight: 600; }
+.cmp-item.add .bul { color: #0F6E56; }
+.cmp-item.sub .bul { color: var(--gray-mid); }
+
+/* ── TIMELINE ── */
+.timeline { margin-bottom: 40px; }
+.tl-item { display: grid; grid-template-columns: 72px 12px 1fr; gap: 0 14px; }
+.tl-year-txt { font-size: 11px; color: var(--gray-dark); text-align: right; padding-top: 4px; }
+.tl-spine { display: flex; flex-direction: column; align-items: center; }
+.tl-node { width: 10px; height: 10px; background: var(--gray-mid); flex-shrink: 0; margin-top: 4px; }
+.tl-node.hi   { background: var(--purple-core); width: 12px; height: 12px; margin-top: 3px; }
+.tl-node.warn { background: #D85A30; }
+.tl-seg { width: 1px; flex: 1; background: var(--gray-mid); margin: 2px 0; min-height: 12px; }
+.tl-body { padding-bottom: 14px; }
+.tl-name { font-size: 13px; font-weight: 600; color: var(--black); padding-top: 2px; margin-bottom: 2px; }
+.tl-name.hi { color: var(--purple-dark); }
+.tl-detail { font-size: 11px; color: var(--gray-dark); line-height: 1.4; }
+
+/* ── RAG ── */
+.rag-section { margin-bottom: 40px; }
+.rag-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.rag-col { border: 1px solid var(--gray-mid); }
+.rag-col-head {
+  font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  padding: 10px 14px 9px; display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--gray-mid);
+}
+.rag-dot { width: 10px; height: 10px; flex-shrink: 0; }
+.green-col .rag-col-head { background: #EAF4EE; color: #1a6b35; }
+.amber-col .rag-col-head { background: #FEF6E4; color: #8a5a00; }
+.red-col   .rag-col-head { background: #FDEEEE; color: #9a2a2a; }
+.green-dot { background: #2e9e5b; }
+.amber-dot { background: #E8960A; }
+.red-dot   { background: #D83A3A; }
+.rag-item { padding: 10px 14px 8px; border-bottom: 1px solid var(--gray-light); }
+.rag-item:last-child { border-bottom: none; }
+.rag-item-title { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.rag-item-body  { font-size: 11px; color: var(--gray-dark); line-height: 1.45; }
+.green-col .rag-item-title { color: #1a6b35; }
+.amber-col .rag-item-title { color: #6b4400; }
+.red-col   .rag-item-title { color: #8a1a1a; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--black);
+  padding: 20px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 44px;
+}
+.footer-source { font-size: 10px; color: #555; }
+.footer-right { display: flex; align-items: center; gap: 16px; }
+.status-pill { font-size: 10px; font-weight: 600; padding: 4px 12px; background: var(--purple-darkest); color: var(--purple-light); }
+.gt-mark { font-size: 22px; font-weight: 700; color: var(--purple-core); line-height: 1; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="top-band">
+    <div></div>
+    <div class="top-band-right">Infrastructure &amp; Capital Projects &nbsp;·&nbsp; USA Market Unit</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Surface transportation reauthorization &nbsp;·&nbsp; May 2026</div>
+    <h1>BUILD <span class="accent">America</span><br>250 Act</h1>
+    <p class="hero-sub">Five-year bipartisan reauthorization of U.S. surface transportation programs — the most significant infrastructure legislation since Eisenhower's Interstate System</p>
+    <div class="chips">
+      <span class="chip">Bipartisan &nbsp;·&nbsp; Graves (R) + Larsen (D)</span>
+      <span class="chip">5-year authorization &nbsp;·&nbsp; FY2027–2031</span>
+      <span class="chip">First new HTF revenue in 30+ years</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="stats" style="margin-top:0; margin-bottom:44px;">
+      <div class="stat"><div class="stat-num">$50B+</div><div class="stat-lbl">Bridge investment — largest in U.S. history</div></div>
+      <div class="stat"><div class="stat-num">11K+</div><div class="stat-lbl">Policy requests reviewed by T&amp;I Committee</div></div>
+      <div class="stat"><div class="stat-num">1st</div><div class="stat-lbl">Federal autonomous CMV framework ever enacted</div></div>
+      <div class="stat"><div class="stat-num">Sep '26</div><div class="stat-lbl">Enactment deadline — IIJA authorization expires</div></div>
+    </div>
+
+    <div class="ntk-section">
+      <div class="section-label">Need to know</div>
+      <div class="ntk-grid">
+        <div class="ntk-card"><div class="ntk-num">01</div><div class="ntk-title">This is a reauthorization, not a new spending bill</div><div class="ntk-body">BUILD 250 continues and replaces IIJA (expiring Sep 30, 2026). It governs formula allocations, program structures, and policy rules for all U.S. surface transportation spending for the next five years.</div></div>
+        <div class="ntk-card"><div class="ntk-num">02</div><div class="ntk-title">The HTF fix is the most consequential structural change</div><div class="ntk-body">EV road-use fees inject the first new Highway Trust Fund revenue stream in 30+ years — addressing a structural funding gap every prior bill deferred. This shifts the long-term trajectory of available capital.</div></div>
+        <div class="ntk-card"><div class="ntk-num">03</div><div class="ntk-title">$50B+ in bridges means a sustained delivery surge</div><div class="ntk-body">The largest bridge investment program in U.S. history translates directly to program management, inspection, design, and construction demand — concentrated in state DOT and local agency clients.</div></div>
+        <div class="ntk-card"><div class="ntk-num">04</div><div class="ntk-title">The AV framework opens a net-new market segment</div><div class="ntk-body">The first-ever federal autonomous CMV framework creates regulatory clarity — and immediate demand for compliance, safety, and implementation advisory across fleets and infrastructure owners.</div></div>
+        <div class="ntk-card"><div class="ntk-num">05</div><div class="ntk-title">Permitting reform accelerates project delivery timelines</div><div class="ntk-body">Strengthened NEPA streamlining and permitting reform reduce environmental review cycles. For owners and program managers, this compresses time from award to ground-break — increasing throughput and risk predictability.</div></div>
+        <div class="ntk-card"><div class="ntk-num">06</div><div class="ntk-title">Bipartisan passage is not guaranteed — watch the markup</div><div class="ntk-body">Bill text is released but not yet enacted. Committee markup and floor votes must clear before Sep 30. Transit and climate provisions remain points of negotiation. The deadline creates political urgency but also risk of extension.</div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Key investment pillars</div>
+    <div class="pillars">
+      <div class="pillar"><div class="pillar-bar"></div><div class="pillar-title">Bridges</div><div class="pillar-body">Largest bridge investment program in American history — rebuilds aging national stock</div><div class="pillar-amt">&gt; $50B</div></div>
+      <div class="pillar"><div class="pillar-bar"></div><div class="pillar-title">Passenger rail</div><div class="pillar-body">New investment with structural delivery reforms; standalone rail safety improvements</div><div class="pillar-amt">Dedicated title</div></div>
+      <div class="pillar"><div class="pillar-bar"></div><div class="pillar-title">Roads &amp; freight</div><div class="pillar-body">Core highway formula programs retained and strengthened; freight efficiency focus</div><div class="pillar-amt">Formula funding</div></div>
+      <div class="pillar"><div class="pillar-bar"></div><div class="pillar-title">Transit</div><div class="pillar-body">Safe, accessible transit and active transportation; builds on IIJA transit baseline</div><div class="pillar-amt">Formula + competitive</div></div>
+      <div class="pillar"><div class="pillar-bar"></div><div class="pillar-title">CMV safety &amp; AVs</div><div class="pillar-body">Strengthened commercial motor vehicle safety; first-ever federal autonomous CMV title</div><div class="pillar-amt">First-ever AV title</div></div>
+      <div class="pillar"><div class="pillar-bar" style="background:var(--gray-mid)"></div><div class="pillar-title">Highway Trust Fund</div><div class="pillar-body">EV road-use fees ensure all highway users pay their share — structural long-term fix</div><div class="pillar-amt" style="color:var(--gray-dark)">Structural reform</div></div>
+    </div>
+
+    <div class="section-label">Authorization size — historical context</div>
+    <div class="bars">
+      <div class="bar-row"><span class="bar-lbl">ISTEA '91</span><div class="bar-track"><div class="bar-fill dim" style="width:17%">$151B</div></div></div>
+      <div class="bar-row"><span class="bar-lbl">TEA-21 '98</span><div class="bar-track"><div class="bar-fill dim" style="width:25%">$218B</div></div></div>
+      <div class="bar-row"><span class="bar-lbl">SAFETEA '05</span><div class="bar-track"><div class="bar-fill dim" style="width:33%">$286B</div></div></div>
+      <div class="bar-row"><span class="bar-lbl">MAP-21 '12</span><div class="bar-track"><div class="bar-fill dim" style="width:12%">$105B</div></div></div>
+      <div class="bar-row"><span class="bar-lbl">FAST Act '15</span><div class="bar-track"><div class="bar-fill mid" style="width:35%">$305B</div></div></div>
+      <div class="bar-row"><span class="bar-lbl">IIJA '21</span><div class="bar-track"><div class="bar-fill mid" style="width:65%">$567B surface</div></div></div>
+      <div class="bar-row"><span class="bar-lbl">BUILD 250 '26</span><div class="bar-track"><div class="bar-fill hi" style="width:55%">TBD &nbsp;·&nbsp; 5 yrs</div></div></div>
+    </div>
+
+    <div class="section-label">What changes vs. IIJA</div>
+    <div class="compare">
+      <div class="cmp-card">
+        <div class="cmp-head adds">&#8599; Adds or strengthens</div>
+        <div class="cmp-item add"><span class="bul">+</span>First autonomous CMV federal framework — no IIJA equivalent</div>
+        <div class="cmp-item add"><span class="bul">+</span>EV road-use fees into Highway Trust Fund — structural fix</div>
+        <div class="cmp-item add"><span class="bul">+</span>Largest bridge investment ever — surpasses IIJA $40B formula</div>
+        <div class="cmp-item add"><span class="bul">+</span>Deeper NEPA &amp; permitting streamlining vs. IIJA baseline</div>
+        <div class="cmp-item add"><span class="bul">+</span>Passenger rail structural delivery reforms — not just dollars</div>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-head pulls">&#8600; Pulls back from IIJA</div>
+        <div class="cmp-item sub"><span class="bul">&minus;</span>Climate &amp; resilience programs significantly de-emphasized</div>
+        <div class="cmp-item sub"><span class="bul">&minus;</span>EV charging (NEVI $7.5B) not replicated at scale</div>
+        <div class="cmp-item sub"><span class="bul">&minus;</span>Non-surface programs (broadband, water, grid) excluded</div>
+        <div class="cmp-item sub"><span class="bul">&minus;</span>Narrows scope back to surface-only vs. IIJA's whole-economy frame</div>
+      </div>
+    </div>
+
+    <div class="section-label">Legislative timeline</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year-txt">2015</div>
+        <div class="tl-spine"><div class="tl-node"></div><div class="tl-seg"></div></div>
+        <div class="tl-body"><div class="tl-name">FAST Act enacted</div><div class="tl-detail">Last full 5-yr reauth before IIJA; introduced dedicated freight title + NEPA One Federal Decision</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year-txt">2021</div>
+        <div class="tl-spine"><div class="tl-node"></div><div class="tl-seg"></div></div>
+        <div class="tl-body"><div class="tl-name">IIJA / Bipartisan Infrastructure Law</div><div class="tl-detail">Largest infrastructure bill since Eisenhower — $1.2T total, $567B surface; authorization expires Sep 30, 2026</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year-txt">May 2026</div>
+        <div class="tl-spine"><div class="tl-node hi"></div><div class="tl-seg"></div></div>
+        <div class="tl-body"><div class="tl-name hi">BUILD America 250 Act — bill text released</div><div class="tl-detail">Graves (R-MO) + Larsen (D-WA) bipartisan deal; 11,000+ policy inputs; formal introduction + markup imminent</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year-txt">Sep 2026</div>
+        <div class="tl-spine"><div class="tl-node warn"></div></div>
+        <div class="tl-body"><div class="tl-name" style="color:#D85A30">IIJA authorization expires — enactment deadline</div><div class="tl-detail">BUILD 250 must be signed before Sep 30 to prevent lapse in surface transportation programs and formula funding</div></div>
+      </div>
+    </div>
+
+    <div class="rag-section">
+      <div class="section-label">Market signals — sector outlook by stakeholder</div>
+      <div class="rag-grid">
+
+        <div class="rag-col green-col">
+          <div class="rag-col-head"><span class="rag-dot green-dot"></span>Favourable outlook</div>
+          <div class="rag-item"><div class="rag-item-title">State DOTs</div><div class="rag-item-body">Formula dominance preserved. $50B+ bridge pipeline flows through state programs. Permitting reform reduces admin burden and compresses delivery.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Program managers &amp; owner's reps</div><div class="rag-item-body">Multi-year volume across bridges, rail, and freight — with faster delivery timelines. PMO, scheduling, and owner orchestration demand rises.</div></div>
+          <div class="rag-item"><div class="rag-item-title">AV technology &amp; fleet operators</div><div class="rag-item-body">Federal regulatory clarity removes jurisdictional patchwork blocking scaled deployment. Compliance and implementation wave expected within 12–18 months.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Freight &amp; logistics operators</div><div class="rag-item-body">Core highway and freight programs strengthened. Climate conditions removed from freight funding vs. IIJA. Cleaner access to formula dollars.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Rail corridor sponsors</div><div class="rag-item-body">Dedicated title + structural reforms likely accelerates stalled IIJA programs. Northeast, Southeast, and state-supported corridors benefit most.</div></div>
+        </div>
+
+        <div class="rag-col amber-col">
+          <div class="rag-col-head"><span class="rag-dot amber-dot"></span>Mixed signals &nbsp;·&nbsp; Monitor closely</div>
+          <div class="rag-item"><div class="rag-item-title">Amtrak</div><div class="rag-item-body">"Structural reforms" to rail delivery cut both ways. Performance mandates or governance changes could impose real operational constraints.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Large urban transit agencies</div><div class="rag-item-body">Transit provisions are a known markup pressure point. If softened vs. IIJA levels, agencies face a tighter capital environment.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Competitive grant-dependent firms</div><div class="rag-item-body">BUILD 250 leans formula over discretionary grants (RAISE, INFRA). Business development built around competitive grant advisory sees demand compress.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Any stakeholder assuming enactment</div><div class="rag-item-body">Bill text ≠ law. Markup could shift transit and climate provisions materially. September 30 creates urgency but extension remains possible.</div></div>
+        </div>
+
+        <div class="rag-col red-col">
+          <div class="rag-col-head"><span class="rag-dot red-dot"></span>Challenging outlook</div>
+          <div class="rag-item"><div class="rag-item-title">EV charging networks (NEVI)</div><div class="rag-item-body">IIJA's $7.5B NEVI program not replicated. National charging buildout risks stalling mid-decade without a renewed federal vehicle.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Climate-focused consultancies</div><div class="rag-item-body">Resilience and climate adaptation programs de-emphasized vs. IIJA. Firms repositioned around green infrastructure face a real demand shift.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Broadband &amp; water players</div><div class="rag-item-body">IIJA's whole-economy scope is gone. Non-surface sectors need their own reauthorization vehicles — no coat-tails here.</div></div>
+          <div class="rag-item"><div class="rag-item-title">Firms without state DOT presence</div><div class="rag-item-body">Formula-heavy, state-administered bill. Not embedded at DOT and transit agency level means a step removed from the pipeline.</div></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-source">Source: House Transportation &amp; Infrastructure Committee &nbsp;·&nbsp; transportation.house.gov &nbsp;·&nbsp; May 17, 2026 &nbsp;·&nbsp; Infrastructure &amp; Capital Projects, USA Market Unit</div>
+    <div class="footer-right">
+      <div class="status-pill">Pending markup &amp; floor vote</div>
+      <div class="gt-mark">></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
